@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Harbor — Sanela (Consent & Clearance)</title>
+<meta name="description" content="Harbor is the consent and clearance gate between Earth and Dagny. Set credit, consent, and resource to green to cross." />
+<!-- harbor clearance : sanela -->
+<style>
+  :root{
+    --bg:#091014;            /* deep sea */
+    --panel:#0c1720;         /* card */
+    --ink:#ecf7f4;           /* pearlescent white */
+    --muted:#a7c0ba;         /* mist */
+    --sea:#79e0c8;           /* mint sea */
+    --beam:#b6fff0;          /* lighthouse beam */
+    --amber:#ffd089;         /* caution */
+    --pink:#ff39a8;          /* handoff tint (to Dagny) */
+    --line:#1b2c34;
+    --ok:#73e3c5;
+    --shadow:0 12px 36px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(1100px 800px at 65% 15%, #0e1f27 0%, #091014 55%, #060b0e 100%),
+      linear-gradient(180deg, #08121a, #08121a);
+    font: 500 16px/1.45 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  }
+  .wrap{max-width:1100px; margin:0 auto; padding:22px; display:grid; gap:14px}
+
+  .hdr{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .title{font-weight:900; font-size:26px; letter-spacing:.35px; text-transform:uppercase}
+  .tag{font:700 11px ui-monospace, SFMono-Regular, Menlo, monospace; padding:4px 8px; border-radius:999px; border:1px solid rgba(255,255,255,.25); color:#def8f2}
+
+  .card{
+    background:linear-gradient(180deg, rgba(12,23,32,.92), rgba(9,16,20,.92));
+    border:1px solid rgba(140,200,190,.22);
+    border-radius:16px; padding:16px; box-shadow:var(--shadow);
+    backdrop-filter:saturate(130%) blur(6px);
+  }
+  h2{margin:0 0 8px 0; font-size:18px; letter-spacing:.2px}
+  .muted{color:var(--muted); font-size:14px}
+
+  /* LIGHTHOUSE */
+  .scene{
+    position:relative; display:grid; grid-template-columns: 280px 1fr; gap:16px; align-items:center;
+  }
+  @media (max-width:860px){ .scene{grid-template-columns: 1fr} }
+  .lightwrap{position:relative; width:100%; height:240px; border-radius:16px; background:linear-gradient(180deg,#0b1820,#08141a); border:1px solid rgba(140,200,190,.18); overflow:hidden}
+  .horizon{position:absolute; left:0; right:0; bottom:38%; height:2px; background:linear-gradient(90deg, transparent, rgba(121,224,200,.4), transparent)}
+  .water{
+    position:absolute; left:-10%; right:-10%; bottom:0; height:40%;
+    background:
+      radial-gradient(120px 20px at 20% 30%, rgba(121,224,200,.12), transparent 60%),
+      radial-gradient(160px 24px at 70% 40%, rgba(121,224,200,.09), transparent 70%),
+      linear-gradient(180deg, rgba(5,20,24,.9), rgba(4,16,20,.95));
+    overflow:hidden;
+  }
+  .wave{position:absolute; left:-20%; right:-20%; height:2px; background:linear-gradient(90deg, transparent, rgba(182,255,240,.35), transparent); opacity:.6}
+  .w1{bottom:24%; animation:drift 6s linear infinite}
+  .w2{bottom:16%; animation:drift 8s linear infinite reverse; opacity:.45}
+  .w3{bottom:8%;  animation:drift 10s linear infinite; opacity:.35}
+  @keyframes drift{ to{ transform:translateX(20%) } }
+
+  .tower{
+    position:absolute; left:50%; bottom:40%; transform:translateX(-50%);
+    width:18px; height:90px; background:linear-gradient(180deg,#a7c0ba,#6aa79d); border-radius:6px 6px 0 0; box-shadow:0 6px 16px rgba(0,0,0,.4);
+  }
+  .cap{ position:absolute; left:50%; bottom:40%; transform:translate(-50%, -90px); width:40px; height:24px; background:#c8efe6; border-radius:8px 8px 6px 6px; box-shadow:0 4px 10px rgba(0,0,0,.35)}
+  .beam{
+    position:absolute; left:50%; bottom:40%; transform-origin:0% 0%; transform:translateX(0) rotate(0deg);
+    width:420px; height:120px; background:radial-gradient(closest-side, rgba(182,255,240,.45), rgba(182,255,240,.18), rgba(182,255,240,0));
+    clip-path:polygon(0 50%, 100% 20%, 100% 80%);
+    mix-blend-mode:screen; filter:blur(.3px);
+    animation:sweep 12s linear infinite;
+  }
+  @keyframes sweep{ 0%{ transform:rotate(-18deg)} 50%{ transform:rotate(18deg)} 100%{ transform:rotate(-18deg)} }
+
+  .ring{
+    position:relative; width:220px; height:220px; border-radius:50%;
+    margin:auto; border:2px solid rgba(140,200,190,.25);
+    box-shadow: inset 0 0 30px rgba(121,224,200,.12), 0 0 0 6px rgba(121,224,200,.06);
+    display:flex; align-items:center; justify-content:center; text-align:center; padding:16px;
+  }
+  .ring::before, .ring::after{
+    content:""; position:absolute; inset:-10px; border-radius:50%; border:2px dashed rgba(182,255,240,.25); animation:spin 18s linear infinite;
+  }
+  .ring::after{ inset:-18px; opacity:.4; animation-duration:28s }
+  @keyframes spin{ to{ transform:rotate(360deg)} }
+  .state{font-weight:900; letter-spacing:.12em; text-transform:uppercase; font-size:11px; color:#eafffb}
+  .state b{display:block; font-size:14px; letter-spacing:.18em; color:#fff}
+  .substate{display:block; color:var(--muted); font-size:12px; margin-top:6px}
+  .ring.ok{
+    border-color: rgba(115,227,197,.75);
+    box-shadow: inset 0 0 36px rgba(115,227,197,.2), 0 0 0 6px rgba(115,227,197,.08), 0 0 44px rgba(115,227,197,.25);
+  }
+  .ring.warn{
+    border-color: rgba(255,208,137,.65);
+    box-shadow: inset 0 0 36px rgba(255,208,137,.15), 0 0 0 6px rgba(255,208,137,.06), 0 0 42px rgba(255,208,137,.22);
+  }
+
+  /* CHECKS */
+  .checks{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (max-width:860px){ .checks{grid-template-columns:1fr} }
+  .check{
+    display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; border:1px solid rgba(140,200,190,.28);
+    background:rgba(255,255,255,.03); color:#dff8f4; font-size:14px;
+  }
+  .switch{
+    position:relative; width:48px; height:28px; background:#15252a; border:1px solid rgba(140,200,190,.35); border-radius:999px; cursor:pointer; transition:.15s;
+  }
+  .knob{
+    position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#c9f3ea; transition:.15s;
+    box-shadow:0 2px 8px rgba(0,0,0,.35);
+  }
+  .switch.on{ background:linear-gradient(180deg, rgba(121,224,200,.3), rgba(121,224,200,.08)); border-color:rgba(121,224,200,.7) }
+  .switch.on .knob{ left:25px; background:#ecfffb }
+  .badge{font:700 11px ui-monospace, SFMono-Regular, Menlo, monospace; padding:3px 8px; border-radius:999px; border:1px solid rgba(140,200,190,.35); color:#ddfff8}
+  .good{border-color:rgba(115,227,197,.85); color:#e9fff9}
+  .warn{border-color:rgba(255,208,137,.8); color:#fff3dc}
+
+  /* DISCLOSURE PAD */
+  .pad{ border:1px solid rgba(140,200,190,.28); border-radius:12px; padding:12px; min-height:110px; background:rgba(8,20,24,.65); outline:none; color:#ecf7f4; }
+  .row{display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--muted); font-size:12px; margin-top:8px}
+  .pill{padding:3px 8px; border-radius:999px; border:1px solid rgba(140,200,190,.35); font:700 11px ui-monospace, SFMono-Regular, Menlo, monospace; color:#dff8f4}
+
+  /* CTA */
+  .cta{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; text-decoration:none; cursor:pointer;
+    border:1px solid rgba(140,200,190,.45); color:#ecf7f4; font-weight:800; letter-spacing:.2px; text-transform:uppercase;
+    background:linear-gradient(180deg, rgba(121,224,200,.18), rgba(121,224,200,.08));
+    transition:transform .12s ease, filter .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); filter:brightness(1.06)}
+  .btn.dim{ opacity:.6 }
+  .btn.pink{ border-color:rgba(255,57,168,.65); background:linear-gradient(180deg, rgba(255,57,168,.18), rgba(255,57,168,.08)) }
+
+  .foot{ text-align:center; color:var(--muted); font-size:12px; padding:8px 0 16px }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hdr">
+      <div class="title">Harbor</div>
+      <div class="tag">sanela · consent & clearance</div>
+    </header>
+
+    <!-- LIGHTHOUSE + STATUS -->
+    <section class="card">
+      <h2>Status</h2>
+      <p class="muted">Set <em>Credit</em>, <em>Consent</em>, and <em>Resource</em> to green. When all three are on, the lighthouse grants clearance to Dagny.</p>
+      <div class="scene">
+        <div class="lightwrap" aria-hidden="true">
+          <div class="horizon"></div>
+          <div class="beam" id="beam"></div>
+          <div class="tower"></div>
+          <div class="cap"></div>
+          <div class="water">
+            <div class="wave w1"></div>
+            <div class="wave w2"></div>
+            <div class="wave w3"></div>
+          </div>
+        </div>
+
+        <div class="ring warn" id="ring">
+          <div>
+            <div class="state" id="state-copy">Awaiting<b>Harbor checks</b></div>
+            <span class="substate" id="state-sub">credit · consent · resource</span>
+          </div>
+        </div>
+      </div>
+      <div class="cta" id="cta-top">
+        <a class="btn dim" id="to-dagny" href="https://dagny.plnt.earth" rel="noopener">Proceed to Dagny</a>
+        <a class="btn" href="https://earth.plnt.earth" rel="noopener">Back to Earth</a>
+        <a class="btn" href="https://bridge.plnt.earth" rel="noopener">Cross Bridge</a>
+        <a class="btn" href="https://garlic.plnt.earth" rel="noopener">Return to Garlic</a>
+      </div>
+    </section>
+
+    <!-- CHECKS -->
+    <section class="card">
+      <h2>Harbor Checks</h2>
+      <p class="muted">These toggles set local state used by Dagny’s status ring. You can change them anytime.</p>
+      <div class="checks">
+        <label class="check">
+          <span class="switch" data-k="credit" id="sw-credit"><span class="knob"></span></span>
+          <div>
+            <div><strong>Credit</strong> is explicit and visible</div>
+            <div class="muted">Names, roles, links, and attributions are clear.</div>
+          </div>
+          <span class="badge" id="bdg-credit">off</span>
+        </label>
+
+        <label class="check">
+          <span class="switch" data-k="consent" id="sw-consent"><span class="knob"></span></span>
+          <div>
+            <div><strong>Consent</strong> is confirmed</div>
+            <div class="muted">Everyone understands what’s being shared and agrees.</div>
+          </div>
+          <span class="badge" id="bdg-consent">off</span>
+        </label>
+
+        <label class="check">
+          <span class="switch" data-k="resource" id="sw-resource"><span class="knob"></span></span>
+          <div>
+            <div><strong>Resource</strong> is ready</div>
+            <div class="muted">Time, files, budget, or bandwidth exist to support this.</div>
+          </div>
+          <span class="badge" id="bdg-resource">off</span>
+        </label>
+
+        <label class="check">
+          <span class="switch" data-k="all" id="sw-all"><span class="knob"></span></span>
+          <div>
+            <div><strong>Set all green</strong> (quick align)</div>
+            <div class="muted">Flip every switch on / off together.</div>
+          </div>
+          <span class="badge" id="bdg-all">—</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- DISCLOSURE / NOTES -->
+    <section class="card">
+      <h2>Disclosure</h2>
+      <p class="muted">Optional: Write a short disclosure or agreement note (local only). This helps School/Taylor document continuity.</p>
+      <div id="pad" class="pad" contenteditable="true" spellcheck="true" aria-label="Disclosure note (saved locally)"></div>
+      <div class="row">
+        <span id="count" class="pill">0 chars</span>
+        <span class="badge">local save</span>
+      </div>
+      <div class="cta">
+        <button id="clear" class="btn" type="button">Clear Harbor State</button>
+        <a class="btn pink" href="https://school.plnt.earth" rel="noopener">Send to School</a>
+      </div>
+    </section>
+
+    <footer class="foot">Earth → Harbor (Sanela) → Dagny · <em>Every tide needs a harbor. Rest, confirm, then cross.</em></footer>
+  </main>
+
+<script>
+  (function(){
+    // --- helpers ---
+    function truthy(v){
+      if(v===null||v===undefined) return false;
+      var s = String(v).toLowerCase().trim();
+      return !(s==="" || s==="0" || s==="false" || s==="null" || s==="undefined");
+    }
+    function setLS(k, val){ try{ localStorage.setItem(k, val ? "true" : "false"); }catch(e){} }
+    function getLS(k){ try{ return truthy(localStorage.getItem(k)); }catch(e){ return false; } }
+
+    // --- elements ---
+    var ring = document.getElementById("ring");
+    var stateCopy = document.getElementById("state-copy");
+    var stateSub  = document.getElementById("state-sub");
+    var proceed   = document.getElementById("to-dagny");
+    var swCredit  = document.getElementById("sw-credit");
+    var swConsent = document.getElementById("sw-consent");
+    var swResource= document.getElementById("sw-resource");
+    var swAll     = document.getElementById("sw-all");
+    var bdgCredit = document.getElementById("bdg-credit");
+    var bdgConsent= document.getElementById("bdg-consent");
+    var bdgResource=document.getElementById("bdg-resource");
+    var bdgAll    = document.getElementById("bdg-all");
+    var pad       = document.getElementById("pad");
+    var count     = document.getElementById("count");
+    var clearBtn  = document.getElementById("clear");
+
+    // --- state sync ---
+    function render(){
+      var credit  = getLS("harbor.credit");
+      var consent = getLS("harbor.consent");
+      var resource= getLS("harbor.resource");
+      // reflect switches
+      swCredit.classList.toggle("on", credit);
+      swConsent.classList.toggle("on", consent);
+      swResource.classList.toggle("on", resource);
+      bdgCredit.textContent  = credit? "on":"off";
+      bdgCredit.className    = "badge " + (credit? "good":"");
+      bdgConsent.textContent = consent? "on":"off";
+      bdgConsent.className   = "badge " + (consent? "good":"");
+      bdgResource.textContent= resource? "on":"off";
+      bdgResource.className  = "badge " + (resource? "good":"");
+
+      var all = credit && consent && resource;
+      swAll.classList.toggle("on", all);
+      bdgAll.textContent = all? "all green":"—";
+
+      ring.classList.toggle("ok", all);
+      ring.classList.toggle("warn", !all);
+      stateCopy.innerHTML = all ? 'Harbor Clearance<b>Granted</b>' : 'Awaiting<b>Harbor checks</b>';
+      stateSub.textContent = all ? 'credit · consent · resource — all green' : [
+        credit? null:"credit",
+        consent? null:"consent",
+        resource? null:"resource"
+      ].filter(Boolean).join(' · ');
+
+      proceed.classList.toggle("dim", !all);
+      proceed.textContent = all ? "Proceed to Dagny" : "Harbor not ready";
+      proceed.setAttribute("aria-disabled", all ? "false":"true");
+      if(!all) proceed.addEventListener("click", block, {once:true});
+    }
+    function block(e){
+      e.preventDefault();
+    }
+
+    // switch toggle
+    function toggle(k, el){
+      var on = !getLS(k);
+      setLS("harbor."+k, on);
+      render();
+    }
+    swCredit.addEventListener("click", function(){ toggle("credit", this); }, {passive:true});
+    swConsent.addEventListener("click", function(){ toggle("consent", this); }, {passive:true});
+    swResource.addEventListener("click", function(){ toggle("resource", this); }, {passive:true});
+    swAll.addEventListener("click", function(){
+      var all = !(getLS("harbor.credit") && getLS("harbor.consent") && getLS("harbor.resource"));
+      setLS("harbor.credit", all);
+      setLS("harbor.consent", all);
+      setLS("harbor.resource", all);
+      render();
+    }, {passive:true});
+
+    // disclosure pad
+    function updateCount(){ count.textContent = (pad.textContent||"").length + " chars"; }
+    try{
+      var saved = localStorage.getItem("harbor.disclosure.v1");
+      if(saved!=null) pad.innerHTML = saved;
+      updateCount();
+    }catch(e){}
+    pad.addEventListener("input", function(){
+      updateCount();
+      clearTimeout(pad._t); pad._t = setTimeout(function(){
+        try{ localStorage.setItem("harbor.disclosure.v1", pad.innerHTML); }catch(e){}
+      }, 320);
+    }, {passive:true});
+
+    // clear all
+    clearBtn.addEventListener("click", function(){
+      try{
+        ["harbor.credit","harbor.consent","harbor.resource","harbor.disclosure.v1"].forEach(function(k){ localStorage.removeItem(k); });
+      }catch(e){}
+      render();
+      pad.textContent = "";
+      updateCount();
+    }, {passive:true});
+
+    // initial render
+    render();
+  })();
+</script>
+</body>
+</html>
